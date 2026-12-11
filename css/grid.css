@@ -1,0 +1,21 @@
+/* ПР16. Grid залишається основою каталогу з ПР15. */
+.catalog-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.product-card { display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; min-width: 0; }
+.product-info { display: flex; flex-direction: column; flex: 1; gap: 0.75rem; }
+.product-info > * { margin-bottom: 0; }
+.product-info .button { margin-top: auto; align-self: start; }
+.benefits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-bottom: 3rem; }
+.benefit { min-width: 0; }
+.order-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+.order-form > button { justify-self: start; }
+.order-selection, .form-status, .form-note { grid-column: 1 / -1; }
+.form-note { margin: 0; }
+.footer-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+/* 30rem: дві картки вміщають назви й кнопки без тісних колонок. */
+@media (min-width: 30rem) { .catalog-grid, .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 48rem: два поля форми та дві колонки підвала. */
+@media (min-width: 48rem) { .order-form, .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 64rem: три картки та три інформаційні блоки. */
+@media (min-width: 64rem) { .catalog-grid, .benefits, .footer-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Після екранних правил, щоб друк мав незалежне компонування. */
+@media print { .catalog-grid, .benefits, .footer-inner { display: block; } }

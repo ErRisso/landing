@@ -1,0 +1,47 @@
+/* ПР16. Mobile-first: одна колонка в базі, розширення за вмістом. */
+/* 1. Контейнер */
+.container { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
+.container > *, .hero-inner > *, .product-card > *, .order-form > *, .footer-inner > * { min-width: 0; }
+@media (min-width: 48rem) { .container { padding-inline: 1.5rem; } }
+/* 2. Шапка та меню */
+.header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding-block: 1rem; }
+.primary-nav ul, .site-footer ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+.site-header a, .site-footer a, .study-links a { display: inline-flex; align-items: center; min-width: 1.5rem; min-height: 2.75rem; padding-block: 0.5rem; }
+/* 3. Перший екран */
+.hero-inner { display: grid; align-items: center; gap: 2rem; padding-block: clamp(2rem, 1rem + 4vw, 4rem); }
+.hero-note { width: 100%; max-width: 25rem; }
+@media (min-width: 48rem) { .hero-inner { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+@media (min-width: 64rem) { .hero-inner { gap: 4rem; } }
+/* 4. Каталог */
+.catalog-section, .order-section { padding-block: clamp(2.5rem, 1rem + 4vw, 4.75rem); }
+.section-heading { display: grid; gap: 1rem; margin-bottom: 1.75rem; }
+.section-intro { margin-bottom: 0; }
+@media (min-width: 48rem) { .section-heading { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; } }
+/* 5. Про книгарню */
+.about-inner { display: grid; gap: 1rem; padding-block: 2.5rem; }
+.about-inner > p { margin-bottom: 0; }
+@media (min-width: 48rem) { .about-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: center; } }
+/* 6. Форма */
+.order-section h2 { max-width: 40rem; margin-bottom: 1.625rem; }
+.form-field { display: grid; gap: 0.375rem; }
+.form-field input { width: 100%; max-width: 100%; min-width: 0; }
+/* 7. Підвал і навчальні посилання */
+.footer-inner { padding-block: 2rem; }
+.study-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+/* 8. Темна тема */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #12141b; --surface: #1c2330; --text: #e8eaf2; --muted: #b5c2d3; --line: #59677b; --accent: #9aefcf; --accent-hover: #b5f8df; --accent-ink: #10291f; --green: #9aefcf; --cover: #2d3848; --badge: #273e37; --footer-bg: #0d1118; --footer-text: #e8eaf2; --footer-muted: #b5c2d3; --focus: #ffd07c; }
+}
+/* 9. Менше руху */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn-pulse { animation: none; } }
+/* 10. Друк */
+@media print {
+  :root { color-scheme: light; --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --line: #999; --accent: #165a46; --accent-hover: #165a46; --accent-ink: #fff; --green: #165a46; --cover: #fff; --badge: #fff; --footer-bg: #fff; --footer-text: #000; --footer-muted: #333; }
+  .skip-link, .primary-nav, .header-action, .button, .hero-note, .book-placeholder, .order-section, .site-footer nav { display: none; }
+  .hero-inner, .section-heading, .about-inner { display: block; }
+  .hero-inner, .catalog-section, .order-section, .about-inner, .footer-inner { padding-block: 0.75rem; }
+  .product-card, .benefit { margin-block: 0.5rem; break-inside: avoid; }
+  h1 { font-size: 2rem; } h2 { font-size: 1.5rem; }
+  h1, h2, h3 { break-after: avoid; }
+  .btn-pulse { animation: none; }
+}
